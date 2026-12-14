@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Finder</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Book Finder</h1>
+  <nav><a href="/">Search</a> | <a href="/books/saved">Saved Books</a></nav>
+
+  <form action="/books/search" method="GET">
+    <label for="q">Book title or author:</label>
+    <input type="text" id="q" name="q" required>
+    <button type="submit">Search</button>
+  </form>
+</body>
+</html>

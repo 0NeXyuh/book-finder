@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Results</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Results for "<%= query %>"</h1>
+  <nav><a href="/">Search</a> | <a href="/books/saved">Saved Books</a></nav>
+
+  <% if (results.length === 0) { %>
+    <p>No books found.</p>
+  <% } %>
+
+  <% results.forEach(book => { %>
+    <div class="book">
+      <% if (book.coverId) { %>
+        <img src="https://covers.openlibrary.org/b/id/<%= book.coverId %>-S.jpg" alt="cover">
+      <% } %>
+      <div>
+        <strong><%= book.title %></strong><br>
+        <%= book.author %><%= book.year ? " (" + book.year + ")" : "" %>
+        <form action="/books/save" method="POST">
+          <input type="hidden" name="title" value="<%= book.title %>">
+          <input type="hidden" name="author" value="<%= book.author %>">
+          <input type="hidden" name="year" value="<%= book.year || '' %>">
+          <input type="hidden" name="coverId" value="<%= book.coverId || '' %>">
+          <input type="text" name="note" placeholder="Optional note">
+          <button type="submit">Save</button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+</body>
+</html>

@@ -1,0 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto&display=swap");
+
+body {
+  font-family: "Roboto", sans-serif;
+  background-color: #f4f1ea;
+  color: #333333;
+  font-size: 16px;
+  margin: 2em;
+}
+
+h1 {
+  color: #5a3e1b;
+  font-size: 28px;
+}
+
+.book {
+  display: flex;
+  gap: 1em;
+  background-color: #ffffff;
+  padding: 1em;
+  margin-bottom: 1em;
+}
+
+button {
+  background-color: #5a3e1b;
+  color: #ffffff;
+  font-size: 14px;
+  border: none;
+  padding: 0.4em 0.8em;
+  cursor: pointer;
+}

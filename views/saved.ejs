@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Saved Books</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Saved Books</h1>
+  <nav><a href="/">Search</a> | <a href="/books/saved">Saved Books</a></nav>
+
+  <% if (books.length === 0) { %>
+    <p>No saved books yet.</p>
+  <% } %>
+
+  <% books.forEach(book => { %>
+    <div class="book">
+      <% if (book.coverId) { %>
+        <img src="https://covers.openlibrary.org/b/id/<%= book.coverId %>-S.jpg" alt="cover">
+      <% } %>
+      <div>
+        <strong><%= book.title %></strong><br>
+        <%= book.author %><%= book.year ? " (" + book.year + ")" : "" %>
+        <% if (book.note) { %><br><em>Note: <%= book.note %></em><% } %>
+        <form action="/books/delete/<%= book._id %>" method="POST">
+          <button type="submit">Delete</button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+</body>
+</html>
