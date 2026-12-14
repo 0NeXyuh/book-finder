@@ -3,7 +3,6 @@ const Book = require("../models/Book");
 
 const router = express.Router();
 
-// Search the Open Library API
 router.get("/search", async (req, res) => {
   const query = (req.query.q || "").trim();
   if (!query) return res.redirect("/");
@@ -26,7 +25,6 @@ router.get("/search", async (req, res) => {
   }
 });
 
-// Save a book to MongoDB
 router.post("/save", async (req, res) => {
   const { title, author, year, coverId, note } = req.body;
   await Book.create({
@@ -39,13 +37,11 @@ router.post("/save", async (req, res) => {
   res.redirect("/books/saved");
 });
 
-// List saved books from MongoDB
 router.get("/saved", async (req, res) => {
   const books = await Book.find().sort({ savedAt: -1 });
   res.render("saved", { books });
 });
 
-// Delete a saved book
 router.post("/delete/:id", async (req, res) => {
   await Book.findByIdAndDelete(req.params.id);
   res.redirect("/books/saved");
